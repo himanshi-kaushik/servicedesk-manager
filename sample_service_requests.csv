@@ -1,0 +1,3 @@
+type,id,title,description,priority,status,detailOne,detailTwo
+IT,REQ-1001,CSV test,Check saving and loading request data.,HIGH,IN_PROGRESS,Laptop,Company Email
+IT,REQ-1003,Display issue,Screen is flickering,LOW,SUBMITTED,Laptop,Head Office

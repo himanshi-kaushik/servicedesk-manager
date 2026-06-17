@@ -1,0 +1,44 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Java Project",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "$files = Get-ChildItem -Recurse -Path 'src/main/java' -Filter *.java | ForEach-Object { $_.FullName }; if (-not (Test-Path 'out')) { New-Item -ItemType Directory -Path 'out' | Out-Null }; javac -d out $files"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$javac",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        },
+        {
+            "label": "Run Java Project",
+            "type": "process",
+            "command": "java",
+            "args": [
+                "-cp",
+                "out",
+                "servicedesk.Main"
+            ],
+            "dependsOn": "Build Java Project",
+            "group": "test",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        }
+    ]
+}
